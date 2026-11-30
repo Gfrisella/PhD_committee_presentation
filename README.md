@@ -1,0 +1,52 @@
+# PhD committee talk: Beamer version with animations
+
+Beamer deck in the **bt layout** (`beamerthemebt.sty` from the veto/combinatorial deck: Source Sans Pro, LuaLaTeX, `btframe`, blue UZH/SHiP footer, faded-chapter outline) with animations played by `\animategraphics`. Built from the interactive HTML deck in `../PhD_Committee_Presentation/`, which stays the live demo.
+
+## Build
+    TEXINPUTS=theme//: latexmk main.tex        # LuaLaTeX via latexmkrc → main.pdf (about 60 MB, 37 pages)
+
+`main.pdf` is not tracked: GitHub/Overleaf limit files to 50 MB. On Overleaf set Menu → Compiler → LuaLaTeX.
+
+- **Viewers:** the animations play in Adobe Acrobat/Reader, Okular and PDF-XChange (autoplay, loop).
+  - Other viewers (macOS Preview, browsers) show the poster, which is the last frame of each animation.
+  - Present from Acrobat.
+- **`animate.sty`:** missing from the system TeX Live, so it is copied into `theme/` from CVMFS TeX Live 2025:
+  `/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/tex/latex/animate/`.
+
+## Folder
+| path | content | made by |
+|---|---|---|
+| `main.tex` | the deck, bt layout (6 chapters, 37 pages) | by hand |
+| `beamerthemebt.sty`, `latexmkrc`, `fonts/`, `figs/logo_*.png` | bt layout, copied from bt_beamer | copied |
+| `main_cernship.tex` | first version in the old CERNship theme (`theme/`), kept for reference | by hand |
+| `theme/` | `beamerthemeCERNship.sty`, `plotstyle.py`, logos, `animate.sty` | copied from the skill / CVMFS |
+| `anim/<name>/f<i>.jpg` | animation frames, 1200×460, 12 fps | `scripts/export_frames.py` |
+| `anim/ga/f<i>.png` | toy genetic algorithm, one frame per generation | `scripts/export_widgets.py` |
+| `widgets/*.pdf` | CERN complex, signal diagrams, DOCA/IP, TRY cross-sections, loss curve, forced interactions, V0 disc, tag window | `scripts/export_widgets.py` (Chromium → SVG → Inkscape) |
+| `plots/*.pdf` | bar charts (TRY 2026 rates, μ/ν inelastic, MS7 V0, combinatorial cut flow and pair types, veto designs) | `scripts/make_plots.py` |
+| `figs/` | plots from the shield note and the veto deck (copies of `../PhD_Committee_Presentation/deck_figs`) | copied |
+
+## Regenerate
+    python3 scripts/export_frames.py [name ...]   # needs Chromium outside the sandbox; engine = ../PhD_Committee_Presentation/ship_explorer.html
+    python3 scripts/export_widgets.py             # reads ../PhD_Committee_Presentation/committee_deck30.html
+    python3 scripts/make_plots.py
+
+- **Animations:** the frames come from the same event-display engine as the HTML deck:
+  - TRY6 field map at y = 0, mean energy loss in iron;
+  - cavern walls from MuonsAndMatter;
+  - interaction products are illustrative.
+- **Frame names** in `export_frames.py`: protons, sweep, low, mid, high, signal, mu_he, nu_he, kl, mu_cav, comb, dismu, cavmu, bounce, geo, cuda_mean, cuda_mcs.
+
+## Numbers and normalisation
+- **Shield:** rates per 5×10¹³ PoT, 2018 sample, as in the shield note (Conclusion, Analysis: secondaries at DSST1).
+- **Veto and combinatorial:** per spill of 4×10¹³ PoT or per 15 years, from the veto deck (Presentation_Combinatorial/bt_beamer, sections 02–05). Z1′ results are preliminary.
+
+## Log
+- 2026-11-30: created.
+  - Theme, frames exported (17 animations + GA), widgets exported, bar charts made, `main.tex` written and compiled.
+  - Layout checked on a 75 dpi render of every page.
+  - Remaining "Overfull vbox" on the Cuda Muons page: cosmetic, the page renders inside the frame.
+- 2026-11-30: SND labels corrected (HGC + MGC in MS5, MTC in MS6) in the engine, the HTML decks and main.tex; `geo` and `cuda_*` frames re-exported.
+- 2026-11-30: GA toy fixed: it stayed in the local minimum (initial population in a corner, shrinking mutation 0.12·0.85^g). Now mutation 0.30·0.9^g plus 4 random newcomers per generation, 20 generations. Toy check: 33/40 seeds reach the global minimum, median generation 8; the exported run ends on it.
+- 2026-11-30: switched to the bt layout (user: use the bt_beamer layout, saved as default in memory and in the skill `cern-ship-slides/theme_bt`). Non-citation grey notes moved into the bullets, as the user prefers.
+- 2026-11-30: main.pdf removed from git (57.6 MB > 50 MB limit of the GitHub/Overleaf sync); build it locally or on Overleaf.

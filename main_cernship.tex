@@ -1,0 +1,492 @@
+\documentclass[aspectratio=149,11pt]{beamer}
+\usetheme{CERNship}
+\setlogodir{theme/logos/}
+\usepackage{animate}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\graphicspath{{plots/}{figs/}{widgets/}}
+% Build: TEXINPUTS=theme//: latexmk -pdf main.tex   (animations play in Adobe Acrobat/Reader, Okular, PDF-XChange)
+% \anim{name}{last frame}{width}: frames from scripts/export_frames.py, 12 frames/s, poster = last frame
+\newcommand{\anim}[3]{\animategraphics[autoplay,loop,poster=last,width=#3]{12}{anim/#1/f}{0}{#2}}
+
+\title{Keeping the SHiP decay volume empty}
+\subtitle{Muon shield optimisation and background tagging system}
+\shorttitle{PhD committee}
+\author{\underline{Guglielmo Frisella}\,\textsuperscript{1, 2}}
+\institute{\textsuperscript{1}University of Zurich\\[2pt]
+           \textsuperscript{2}European Organization for Nuclear Research (CERN)}
+\date{November 2026}
+
+\begin{document}
+
+\cernCover
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ============================================================
+\section{Introduction}
+% ============================================================
+\begin{frame}{SHiP at the CERN SPS}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \includegraphics[width=\textwidth]{cern.pdf}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \small
+      \begin{itemize}\setlength{\itemsep}{4pt}
+        \item \SI{400}{GeV} protons from the SPS, slow extraction to the North Area (TT20)
+        \item Beam Dump Facility in TCC8\,/\,ECN3
+        \item \SI{4e13}{PoT} per spill, \num{4e19} per year, \num{6e20} in 15 years
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \slidenote{Schematic, not to scale: Linac4 $\to$ PS Booster $\to$ PS $\to$ SPS $\to$ TT20 $\to$ ECN3.}
+\end{frame}
+
+\begin{frame}{The SHiP experiment in TCC8 / ECN3}
+  \centering
+  \includegraphics[width=0.96\textwidth]{ship_layout.jpg}
+  \footnotesize
+  \begin{itemize}\setlength{\itemsep}{1pt}
+    \item target $\to$ hadron stopper (MHS) $\to$ muon shield (MS1--MS7, SND inside: HGC, MGC in MS5, MTC in MS6) $\to$ \SI{50}{m} helium decay volume with UBT and SBT $\to$ spectrometer, timing, PID
+  \end{itemize}
+  \slidenote{Layout: SHiP Collaboration. About \SI{100}{m} from the target to the muon system.}
+\end{frame}
+
+% ============================================================
+\section{An event in SHiP}
+% ============================================================
+\begin{frame}{Protons on target}
+  \centering
+  \anim{protons}{35}{0.88\textwidth}
+  \small
+  \begin{itemize}\setlength{\itemsep}{2pt}
+    \item each proton showers in the Mo/W target: D and B mesons are the source of HNLs
+    \item $\pi$ and $K$ decays give \num{4.7e10} muons and \num{4.2e11} neutrinos per spill
+  \end{itemize}
+  \slidenote{Top view ($x$--$z$, transverse scale stretched). The hadron stopper absorbs the hadrons and starts bending the muons.}
+\end{frame}
+
+\begin{frame}{Muons: stop them or sweep them}
+  \begin{columns}[T]
+    \begin{column}{0.40\textwidth}
+      \includegraphics[width=\textwidth]{p_pt.jpg}
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item stopping: $\approx$\SI{1.2}{GeV/m} in iron, \SI{30}{m} stop $p<\SI{40}{GeV}$
+        \item sweeping: $\mu^+$ and $\mu^-$ bent to opposite sides
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \vspace{6mm}
+      \anim{sweep}{53}{\textwidth}
+    \end{column}
+  \end{columns}
+  \slidenote{Left: muons at the target, $p$ vs $p_T$ per spill (Nov-4 production, \SI{4e13}{PoT}). Right: 12 $\mu^+$ and 12 $\mu^-$, 30--\SI{300}{GeV}, through the TRY6 field map with mean energy loss.}
+\end{frame}
+
+\begin{frame}{Signal: a long-lived particle decays into two tracks}
+  \begin{columns}[T]
+    \begin{column}{0.40\textwidth}
+      \includegraphics[width=\textwidth]{ch_hnl.pdf}\\[2mm]
+      \includegraphics[width=\textwidth]{ch_dp.pdf}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \vspace{4mm}
+      \anim{signal}{77}{\textwidth}
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item crosses the shield untouched, decays in the helium
+        \item two tracks pointing back to the target, no veto hit
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \slidenote{HNL (mixing $U$) from $D_s$ decays; dark photon (mixing $\varepsilon$) from $\pi^0$ decays. Rates scale with $U^2$ or $\varepsilon^2$.}
+\end{frame}
+
+\begin{frame}{Background: what looks like a decay in the helium}
+  \centering
+  \anim{mu_he}{53}{0.49\textwidth}\hfill\anim{nu_he}{59}{0.49\textwidth}\\[1mm]
+  \anim{kl}{65}{0.49\textwidth}\hfill\anim{comb}{53}{0.49\textwidth}
+  \slidenote{Top: $\mu$ inelastic in the helium (parent seen by the UBT); $\nu$ inelastic (no parent). Bottom: $K_L$ from MS7 (V0 rule); combinatorial $\mu^+\mu^-$ good pair within $\pm\SI{200}{ps}$.}
+\end{frame}
+
+\begin{frame}{Selection}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \small
+      \begin{itemize}\setlength{\itemsep}{3pt}
+        \item good track: $p>\SI{1}{GeV}$, all 4 straw stations + timing detector
+        \item pair: opposite charge, DOCA $<\SI{1}{cm}$
+        \item vertex in the vessel, \SI{5}{cm} from the walls
+        \item IP $<\SI{10}{cm}$ (full) or $<\SI{2.5}{m}$ (missing particle)
+        \item tracks within $\pm\SI{200}{ps}$; no veto hit
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \includegraphics[width=\textwidth]{sel.pdf}
+    \end{column}
+  \end{columns}
+  \slidenote{The same selection is applied to the signal and to every background.}
+\end{frame}
+
+% ============================================================
+\section{Strategy}
+% ============================================================
+\begin{frame}{Strategy: first the muon shield, then the tagging system}
+  \centering
+  \begin{tikzpicture}[node distance=7mm,
+      num/.style={circle,draw=cernblue,fill=cernblue,text=white,font=\bfseries\large,minimum size=10mm},
+      box/.style={text width=0.78\textwidth,align=left,font=\small}]
+    \node[num] (a) {1};
+    \node[box,right=5mm of a] {\textbf{The problem:} \num{4.7e10} $\mu$ and \num{4.2e11} $\nu$ per spill; $<0.1$ background events in 15 years};
+    \node[num,below=of a] (b) {2};
+    \node[box,right=5mm of b] {\textbf{Step 1 -- muon shield:} sweep the muons out of the spectrometer\\ \textbf{59 $\to$ 16\,kHz} at DSST1, 1327 $\to$ 1019\,t of iron (TRY 2026)};
+    \node[num,below=of b] (c) {3};
+    \node[box,right=5mm of c] {\textbf{Step 2 -- tagging system:} with the TRY 2026 flux, simulate every background and optimise UBT, SBT, V0 rule\\ \textbf{3.9\,$\pm$\,1.3} events left in 15 y at 71\,\% of the budget (preliminary)};
+    \draw[cernblue,very thick,->] (a) -- (b); \draw[cernblue,very thick,->] (b) -- (c);
+  \end{tikzpicture}
+  \slidenote{The order matters: the tagging system can only be designed once the muon flux it must face is known.}
+\end{frame}
+
+% ============================================================
+\section{Step 1: muon shield}
+% ============================================================
+\begin{frame}{Three momentum classes}
+  \begin{columns}[T]
+    \begin{column}{0.38\textwidth}
+      \anim{low}{42}{\textwidth}\\[0.5mm]
+      \anim{mid}{42}{\textwidth}\\[0.5mm]
+      \anim{high}{42}{\textwidth}
+    \end{column}
+    \begin{column}{0.60\textwidth}
+      \footnotesize
+      \begin{tabular}{@{}l@{\hspace{4pt}}p{0.70\textwidth}@{}}
+        \toprule
+        0--40\,GeV & stopped in the iron \\
+        40--200\,GeV & out of the core, but the legs bend them back: the hardest \\
+        200--400\,GeV & bent little; swept by Section 2 \\
+        \bottomrule
+      \end{tabular}\\[2mm]
+      \centering\includegraphics[height=0.42\textheight]{bethe.jpg}
+    \end{column}
+  \end{columns}
+  \slidenote{Left, top to bottom: low, mid, high (TRY6 field map, $y=0$). Right: mean energy loss (PDG).}
+\end{frame}
+
+\begin{frame}{Tuned Return Yoke}
+  \centering
+  \includegraphics[width=0.32\textwidth]{try_100.pdf}\hfill
+  \includegraphics[width=0.32\textwidth]{try_200.pdf}\hfill
+  \includegraphics[width=0.32\textwidth]{try_300.pdf}\\[3mm]
+  \small
+  $B_\mathrm{yoke} = B_\mathrm{core}\,\Delta X_\mathrm{core}/\Delta X_\mathrm{yoke}$\\[2mm]
+  \footnotesize
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    $\Delta X_\mathrm{yoke}/\Delta X_\mathrm{core}$ & 1 (untuned) & 2 & 3 \\
+    \midrule
+    $B_\mathrm{yoke}$ & \SI{1.90}{T} & \SI{0.95}{T} & \SI{0.63}{T} \\
+    kick back, \SI{100}{GeV} $\mu$, \SI{4.5}{m} leg & \SI{25.6}{mrad} & \SI{12.8}{mrad} & \SI{8.5}{mrad} \\
+    shift \SI{50}{m} downstream & \SI{1.28}{m} & \SI{0.64}{m} & \SI{0.43}{m} \\
+    \bottomrule
+  \end{tabular}
+  \slidenote{Same core and current; wider legs give a lower, uniform return field (weaker kick back) and more iron to absorb mid-momentum muons.}
+\end{frame}
+
+\begin{frame}{Requirements for a buildable shield}
+  \begin{columns}[T]
+    \begin{column}{0.60\textwidth}
+      \scriptsize
+      \begin{tabular}{@{}p{0.45\textwidth}p{0.52\textwidth}@{}}
+        \toprule
+        TRY 2025 problem & measure in TRY 2026 \\
+        \midrule
+        MS1, MS2 $>\SI{4.5}{m}$ (coils) & every magnet $\le\SI{4.5}{m}$ \\
+        \SI{10}{cm} gaps & gaps $\ge\SI{15}{cm}$ \\
+        tapered magnets & rectangular Section 1 \\
+        outdated MHS & real MHS, \SI{2.3}{m}, \SI{1.9}{T} \\
+        MS3 core \SI{8}{cm} & passive MS5 for the HGC, MGC \\
+        MTC field not matched & MS6 core $\approx\SI{1.2}{T}$ \\
+        -- & inside the cavern, $\le\SI{29.9}{m}$ \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \includegraphics[width=\textwidth]{field_map.jpg}
+    \end{column}
+  \end{columns}
+  \slidenote{Right: TRY 2026 (TRY6) field map, $B_y$ on axis and in the $x$--$z$ and $y$--$z$ planes.}
+\end{frame}
+
+\begin{frame}{TRY 2026 magnet by magnet}
+  \centering
+  \anim{geo}{35}{0.9\textwidth}
+  \footnotesize
+  \begin{itemize}\setlength{\itemsep}{2pt}
+    \item MHS + MS1--MS4 (Section 1, rectangular, \SIrange{1.87}{1.92}{T}), MS5 passive (SND: HGC, MGC), MS6 (SND: MTC) and MS7 reversed and tapered
+    \item \SI{35.7}{T\,m} in Section 1, \SI{1019}{t} of iron without the MHS
+  \end{itemize}
+  \slidenote{Real TRY6 shapes at $y=0$ (core, coil gap, yoke); red and blue tint: opposite field directions. Tracks: 24 muons, 30--\SI{300}{GeV}.}
+\end{frame}
+
+\begin{frame}{Cuda Muons: Geant4 physics at GPU speed}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \anim{cuda_mean}{35}{\textwidth}\\[1mm]
+      \anim{cuda_mcs}{35}{\textwidth}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \headline{$5\times10^{8}$}{muons}{in about \SI{90}{s} on one GPU}
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item Geant4 histograms per material (\SI{2}{cm} steps), sampled on GPU
+        \item $>10^4\times$ single-core Geant4
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \slidenote{Left: 30 muons of \SI{80}{GeV} with mean energy loss (top) and with sampled steps (bottom, Gaussian scattering and straggling as an illustration). Cattelan et al., arXiv:2512.10520.}
+\end{frame}
+
+\begin{frame}{The optimisation loop}
+  \centering
+  \includegraphics[width=0.66\textwidth]{opt_flow.jpg}
+  \footnotesize
+  \begin{itemize}\setlength{\itemsep}{1pt}
+    \item geometry $\to$ Snoopy field map $\to$ Cuda Muons $\to$ loss $\to$ genetic algorithm
+  \end{itemize}
+  \slidenote{Stochastic, derivative-free optimisation: non-linear response, many local minima. Figure: L.\,F.\,P.~Cattelan and G.~Hijano Mendizabal.}
+\end{frame}
+
+\begin{frame}{Loss function}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \small
+      \[ L_\mathrm{tot} = L_\mathrm{hit} + C(M)\,(L_\mathrm{hit}+1) + P \]
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{3pt}
+        \item $L_\mathrm{hit}=\sum w_i$, muons with $|x|\le\SI{2.2}{m}$, $|y|\le\SI{3}{m}$ at \SI{82}{m}
+        \item $C(M)=1+\exp[10(M-W_0)/W_0]$: cost wall
+        \item $P=50\sum\max(0,g_j)^2$: length, cavern, gaps
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \includegraphics[width=\textwidth]{loss.pdf}
+    \end{column}
+  \end{columns}
+  \slidenote{Cost shown relative to the reference $W_0$. Below $W_0$ the cost barely matters; 10\,\% above it doubles the hit term.}
+\end{frame}
+
+\begin{frame}{Genetic algorithm}
+  \begin{columns}[T]
+    \begin{column}{0.60\textwidth}
+      \animategraphics[autoplay,loop,poster=last,width=\textwidth]{2}{anim/ga/f}{0}{15}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{3pt}
+        \item population of designs, 15 parameters per magnet
+        \item selection, crossover, mutation
+        \item no gradients; escapes local minima
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \slidenote{Toy landscape with two parameters, one frame per generation (24 designs, 8 parents kept). The real search has about a hundred parameters.}
+\end{frame}
+
+\begin{frame}{TRY 2026: result}
+  \centering
+  \includegraphics[width=0.92\textwidth]{try2026_rates.pdf}
+  \footnotesize
+  \begin{itemize}\setlength{\itemsep}{1pt}
+    \item \textbf{\SI{16 \pm 3}{kHz}} at DSST1 (was \SI{59 \pm 5}{kHz}); bouncing $\mu$ \SI{1.5}{kHz} (was 22.1)
+    \item \SI{1019}{t} of iron (was \SI{1327}{t}), every magnet $\le\SI{4.5}{m}$
+  \end{itemize}
+  \slidenote{Full 2018 muon sample, FairShip validation, rates per \SI{5e13}{PoT} as in the shield note.}
+\end{frame}
+
+\begin{frame}{Robustness: where the residual muons come from}
+  \centering
+  \includegraphics[width=0.92\textwidth]{seeds.jpg}
+  \footnotesize
+  \begin{itemize}
+    \item the same muons re-simulated with 200 seeds: hits come from the MS7 corners and legs
+  \end{itemize}
+  \slidenote{Blue frame: MS7 iron; red: core. Studied separately: MS7 corners removed, \SI{30}{cm} gaps, misalignment.}
+\end{frame}
+
+% ============================================================
+\section{Step 2: background tagging system}
+% ============================================================
+\begin{frame}{What reaches the spectrometer}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \includegraphics[width=\textwidth]{sst1_good.jpg}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \scriptsize
+      \begin{tabular}{@{}lr@{}}
+        \toprule
+        at DSST1, per spill & $p>1$ + TD \\
+        \midrule
+        $\mu$ from the target & \textbf{\SI{16 \pm 3}{kHz}} \\
+        secondaries, total & \textbf{\SI{21 \pm 3}{kHz}} \\
+        \quad MS7 iron & \SI{8.9}{kHz} \\
+        \quad cavern walls & \SI{6.8}{kHz} \\
+        \quad cavern air & \SI{4.3}{kHz} \\
+        \bottomrule
+      \end{tabular}\\[2mm]
+      \footnotesize
+      tagging input: \SI{6.34}{kHz} good $\mu$ tracks (Nov-4, \SI{4e13}{PoT})
+    \end{column}
+  \end{columns}
+  \slidenote{Left: muons at SST1 and their momentum (good tracks: 4 stations + TD). Table: shield note, FairShip full physics, \SI{5e13}{PoT}; the \SI{54}{MHz} of soft $e^\pm$ are not tracks.}
+\end{frame}
+
+\begin{frame}{Background simulation: forced interactions}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \includegraphics[width=\textwidth]{force_he.pdf}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{3pt}
+        \item every crossing interacts, weight $w\cdot P$, $P=n\sigma L$
+        \item helium: $P=4\times10^{-6}$ (\SI{10}{GeV}); MS7: $2\times10^{-3}$
+        \item 3\,220 spills, one veto design in \SI{72}{s}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \slidenote{Chain: Cuda Muons transport, Kokoulin/GENIE cross sections, Geant4 muonNuclear + Pythia 6 / GENIE, own digitisation; signal from EventCalc.}
+\end{frame}
+
+\begin{frame}{Background from the cavern and from MS7}
+  \centering
+  \anim{mu_cav}{59}{0.49\textwidth}\hfill\anim{bounce}{59}{0.49\textwidth}\\[1mm]
+  \anim{dismu}{59}{0.49\textwidth}\hfill\anim{cavmu}{65}{0.49\textwidth}
+  \slidenote{Top: $\mu$ inelastic in the cavern rock; muon rescattered into the spectrometer. Bottom: MS7 hadron $\times$ target $\mu$; rock $\pi^+$ $\times$ target $\mu^-$, both as good pairs pointing to the target.}
+\end{frame}
+
+\begin{frame}{Muon inelastic interactions}
+  \centering
+  \includegraphics[width=0.92\textwidth]{mu_inel.pdf}
+  \footnotesize
+  \begin{itemize}
+    \item all have a charged parent: the UBT and SBT can tag them
+  \end{itemize}
+  \slidenote{Per 15 years, Nov-4 production, forced interactions. Hatched: upper limit (90\,\% CL).}
+\end{frame}
+
+\begin{frame}{Neutrino inelastic interactions}
+  \centering
+  \includegraphics[width=0.92\textwidth]{nu_inel.pdf}
+  \footnotesize
+  \begin{itemize}
+    \item no charged parent: helium gives \textbf{3.1} events with IP $<\SI{10}{cm}$, the irreducible floor
+  \end{itemize}
+  \slidenote{Per 15 years, GENIE 3.06, 2026 neutrino flux. Hatched: upper limit (90\,\% CL).}
+\end{frame}
+
+\begin{frame}{$K_L$ from MS7 and the V0 rule}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \includegraphics[width=\textwidth]{ms7_v0.pdf}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \includegraphics[width=\textwidth]{v0_15.pdf}
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item V0 rule: disc $r = \SI{5}{cm} + (\SI{0.24}{GeV}/p_\mathrm{vis})\,\Delta z$ at the UBT
+        \item $10^4$ events left without it, 0.7--0.9 with it
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \slidenote{Left: V0 decays from \num{1.4e13} MS7 interactions in 15 years. Right: back-trace of a pair with $p_\mathrm{vis}=\SI{15}{GeV}$ from \SI{50}{m}.}
+\end{frame}
+
+\begin{frame}{Combinatorial background}
+  \centering
+  \includegraphics[width=0.92\textwidth]{comb_cutflow.pdf}
+  \footnotesize
+  \begin{itemize}
+    \item timing: $2\times\SI{200}{ps}/\SI{1}{s} = 4\times10^{-10}$ $\to$ \textbf{0.73} $\mu\mu$ pairs in 15 years (IP $<\SI{10}{cm}$)
+  \end{itemize}
+  \slidenote{Per spill (\SI{4e13}{PoT}), Nov-4 production through TRY6 and the cavern, 3\,220 spills. 15 years $=1.5\times10^7$ spills.}
+\end{frame}
+
+\begin{frame}{Combinatorial pair types}
+  \centering
+  \includegraphics[width=0.92\textwidth]{pair_types.pdf}
+  \footnotesize
+  \begin{itemize}
+    \item after tagging (Z1$'$): $\mu\mu<0.11$, rock$\times\mu<0.027$ (90\,\% CL), product$\times\mu$ $(8\pm6)\times10^{-5}$
+  \end{itemize}
+  \slidenote{Pairs per 15 years within $\pm\SI{200}{ps}$, before tagging. The cavern rock dominates, not $\mu\times\mu$.}
+\end{frame}
+
+\begin{frame}{How a candidate is tagged}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \includegraphics[width=\textwidth]{tw.pdf}\\[1mm]
+      \footnotesize
+      $r = \SI{5}{cm} + (0.5 + 6\,\mathrm{GeV}/p)\,\mathrm{mrad}\cdot\Delta z$, $\;|t_\mathrm{hit}-t_\mathrm{track}|<3\sigma_t$
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \scriptsize
+      \begin{tabular}{@{}lll@{}}
+        \toprule
+        & cell & time \\
+        \midrule
+        UBT straws & 6 layers, \SI{5}{mm} & $\pm\SI{25}{ns}$ \\
+        UBT tiles & $4\times\SI{4}{cm^2}$ & \SI{120}{ps} \\
+        SBT & 854 LS cells & \SI{1}{ns} \\
+        \bottomrule
+      \end{tabular}\\[2mm]
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item track rule + V0 rule, in OR
+        \item own hits for background; random hits for signal loss
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \slidenote{Each track is traced back from SST1 to every plane upstream of the vertex; a hit in the window tags the candidate.}
+\end{frame}
+
+\begin{frame}{Optimising the tagging system}
+  \centering
+  \includegraphics[width=0.92\textwidth]{veto_designs.pdf}
+  \footnotesize
+  \begin{itemize}\setlength{\itemsep}{1pt}
+    \item genetic algorithm on the full chain: SBT rings, UBT extent, tile sizes, V0 settings
+    \item \textbf{Z1$'$}: \textbf{3.9 $\pm$ 1.3} events in 15 y at 71\,\% of the budget, \SI{3.04}{\%} signal lost
+  \end{itemize}
+  \slidenote{Per 15 years after the full selection, preliminary. Budget 333.5 drachmas (1 drachma = one $0.5\times\SI{0.5}{m^2}$ tile module).}
+\end{frame}
+
+% ============================================================
+\section{Summary}
+% ============================================================
+\begin{frame}{Summary}
+  \small
+  \begin{itemize}\setlength{\itemsep}{4pt}
+    \item Muon shield TRY 2026: \textbf{\SI{16 \pm 3}{kHz}} at DSST1 (\num{3.7}$\times$ lower), buildable, SND integrated
+    \item Tools: Cuda Muons + Snoopy + genetic algorithm; background chain with 3\,220 spills, \SI{72}{s} per design
+    \item Combinatorial: dominated by rock $\times\,\mu$ (42 / 15 y before tagging), all types $<0.14$ after Z1$'$
+    \item Tagging Z1$'$: \textbf{3.9 $\pm$ 1.3} events in 15 y, 71\,\% of the budget, \SI{3}{\%} signal lost
+  \end{itemize}
+  \vspace{3mm}
+  \textbf{Next steps}
+  \begin{itemize}\setlength{\itemsep}{2pt}
+    \item 2026 muon sample with the new target through TRY 2026
+    \item $\nu$ in the helium and MS7 $K_L$: the remaining floor
+    \item FairShip validation of the tagging chain
+  \end{itemize}
+\end{frame}
+
+\end{document}
