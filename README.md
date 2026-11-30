@@ -71,3 +71,4 @@ On Overleaf set Menu → Compiler → LuaLaTeX.
 - Step 2: selection reminder at the start; forced-interactions slide now has the framework-speed figure and numbers (3 220 spills, 2e7 MS7 interactions in 14 min, 72 s per design); MS7 row in mu_inel plot (1.4e13 interactions, 1.49e4 V0 decays left); K_L/V0 slide → Back-up; "Combinatorial pair types" removed; tagging slide rewritten (track and V0 sketches + windows); new GA-optimisation and Z1′ slides (veto deck).
 - Summary replaced by the veto-deck conclusion (4 boxes) + muon-shield box; Back-up section at the end (Cuda validation, MS7 K_L, R1/R2/Z1′ bars).
 - New figs: framework_speed, tag_track/v0_sketch, confusion_Z1p, ga_scheme, sketch_design.tex, ms7_edges, edge_cut_results.
+- 2026-11-30: optimisation loop + loss/GA moved before "Requirements for a buildable shield" (method before the result).
