@@ -36,8 +36,8 @@ def hbar(ax, labels, vals, col=C1, log=True, fmt=None, lim=None):
 def sci(x):
     if x == 0: return '0'
     e = int(np.floor(np.log10(x)))
-    if 2 <= e <= 4: return f'{x:,.0f}'
-    return f'{x:.3g}' if -2 <= e <= 4 else f'{x / 10**e:.1f}e{e}'
+    if -2 <= e <= 2: return f'{x:.3g}'
+    return rf'${x / 10**e:.3g}\times10^{{{e}}}$'  # more than 3 digits: a x 10^n
 
 
 # 1. TRY 2026 vs reference
@@ -77,7 +77,7 @@ fig.tight_layout(); save(fig, os.path.join(OUT, 'ms7_v0.png'))
 
 # 4. combinatorial cut flow (per spill)
 CUT = [('SST1 acceptance (tracks)', 3.19e4), ('good tracks', 6.3e3), ('all pairs', 2.1e7), ('opposite charge', 1.0e7), ('DOCA < 1 cm', 1.9e5),
-       ('vertex in vessel', 2960), ('IP < 2.5 m', 2310), ('IP < 10 cm', 121), ('±200 ps (× 4e-10)', 4.8e-8)]
+       ('vertex in vessel', 2960), ('IP < 2.5 m', 2310), ('IP < 10 cm', 121), (r'±200 ps ($\times 4\times10^{-10}$)', 4.8e-8)]
 fig, ax = plt.subplots(figsize=(15, 5.5))
 cols = [C3, C3] + [C1] * 7
 ax.bar(range(len(CUT)), [c[1] for c in CUT], color=cols)

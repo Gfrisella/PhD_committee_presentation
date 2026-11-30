@@ -72,3 +72,4 @@ On Overleaf set Menu → Compiler → LuaLaTeX.
 - Summary replaced by the veto-deck conclusion (4 boxes) + muon-shield box; Back-up section at the end (Cuda validation, MS7 K_L, R1/R2/Z1′ bars).
 - New figs: framework_speed, tag_track/v0_sketch, confusion_Z1p, ga_scheme, sketch_design.tex, ms7_edges, edge_cut_results.
 - 2026-11-30: optimisation loop + loss/GA moved before "Requirements for a buildable shield" (method before the result).
+- 2026-11-30: bar labels with more than 3 digits written as a×10^n (make_plots.sci); combinatorial tick ×4×10⁻¹⁰.
