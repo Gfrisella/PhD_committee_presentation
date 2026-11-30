@@ -147,6 +147,37 @@
 \section{An event in SHiP}
 \outlineframe{2}
 % ============================================================
+\begin{btframe}{2 · An event in SHiP}{Signal: a long-lived particle decays into two tracks}
+  \begin{columns}[T]
+    \begin{column}{0.40\textwidth}
+      \includegraphics[width=\textwidth]{ch_hnl.pdf}\\[2mm]
+      \includegraphics[width=\textwidth]{ch_dp.pdf}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \vspace{4mm}
+      \anim{signal}{38}{\textwidth}\par\vspace{2mm}
+      \bts
+      \begin{tabular}{@{}lll@{}}
+        \toprule
+        model & fully reconstructed & with a missing particle \\
+        \midrule
+        HNL $N$ & $N\to\pi^\pm\ell^\mp$ & $N\to\ell^+\ell^-\nu$ \\
+        dark photon $A'$ & $A'\to\mu^+\mu^-,\ e^+e^-$ & $A'\to\pi^+\pi^-\pi^0$ \\
+        scalar $S$ & $S\to\pi^+\pi^-,\ K^+K^-,\ \mu^+\mu^-$ & -- \\
+        ALP $a$ & $a\to\mu^+\mu^-$ & $a\to\pi^+\pi^-\pi^0,\ \eta\pi\pi$ \\
+        \bottomrule
+      \end{tabular}\\[1mm]
+      \btf
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item crosses the shield untouched, decays in the helium
+        \item two tracks pointing back to the target, no veto hit
+        \item HNL (mixing $U$) from $D_s$ decays; dark photon (mixing $\varepsilon$) from $\pi^0$ decays. Rates scale with $U^2$ or $\varepsilon^2$.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  
+\end{btframe}
+
 \begin{btframe}{2 · An event in SHiP}{Protons on target}
   \centering
   \anim{protons}{17}{0.80\textwidth}\\[1mm]
@@ -195,37 +226,6 @@
   
 \end{btframe}
 
-\begin{btframe}{2 · An event in SHiP}{Signal: a long-lived particle decays into two tracks}
-  \begin{columns}[T]
-    \begin{column}{0.40\textwidth}
-      \includegraphics[width=\textwidth]{ch_hnl.pdf}\\[2mm]
-      \includegraphics[width=\textwidth]{ch_dp.pdf}
-    \end{column}
-    \begin{column}{0.58\textwidth}
-      \vspace{4mm}
-      \anim{signal}{38}{\textwidth}\par\vspace{2mm}
-      \bts
-      \begin{tabular}{@{}lll@{}}
-        \toprule
-        model & fully reconstructed & with a missing particle \\
-        \midrule
-        HNL $N$ & $N\to\pi^\pm\ell^\mp$ & $N\to\ell^+\ell^-\nu$ \\
-        dark photon $A'$ & $A'\to\mu^+\mu^-,\ e^+e^-$ & $A'\to\pi^+\pi^-\pi^0$ \\
-        scalar $S$ & $S\to\pi^+\pi^-,\ K^+K^-,\ \mu^+\mu^-$ & -- \\
-        ALP $a$ & $a\to\mu^+\mu^-$ & $a\to\pi^+\pi^-\pi^0,\ \eta\pi\pi$ \\
-        \bottomrule
-      \end{tabular}\\[1mm]
-      \btf
-      \begin{itemize}\setlength{\itemsep}{2pt}
-        \item crosses the shield untouched, decays in the helium
-        \item two tracks pointing back to the target, no veto hit
-        \item HNL (mixing $U$) from $D_s$ decays; dark photon (mixing $\varepsilon$) from $\pi^0$ decays. Rates scale with $U^2$ or $\varepsilon^2$.
-      \end{itemize}
-    \end{column}
-  \end{columns}
-  
-\end{btframe}
-
 \begin{btframe}{2 · An event in SHiP}{Background: what looks like a decay in the helium}
   \centering
 \parbox[b]{0.49\textwidth}{\centering{\fontsize{5.6pt}{7pt}\selectfont\bfseries\color{cern}$\mu$ inelastic in the helium}\\[0.5mm]\anim{mu_he}{26}{\linewidth}}\hfill\parbox[b]{0.49\textwidth}{\centering{\fontsize{5.6pt}{7pt}\selectfont\bfseries\color{cern}$\nu$ inelastic in the helium}\\[0.5mm]\anim{nu_he}{29}{\linewidth}}\\[1.5mm]
@@ -245,6 +245,15 @@
         \item tracks within $\pm\SI{200}{ps}$; no veto hit
         \item The same selection is applied to the signal and to every background.
       \end{itemize}
+      \vspace{3pt}
+      \begin{mathbox}[cern]{6pt}
+        tracks $\vec r_i(s)=\vec a_i+s\,\hat u_i$ (from the spectrometer, extrapolated back):
+        \[ \mathrm{DOCA}=\frac{\bigl|(\vec a_2-\vec a_1)\cdot(\hat u_1\times\hat u_2)\bigr|}{|\hat u_1\times\hat u_2|}<\SI{1}{cm},
+           \qquad \vec v=\tfrac12\,(\vec P_1+\vec P_2) \]
+        \[ \mathrm{IP}=\frac{\bigl|(\vec x_\mathrm{T}-\vec v)\times\vec p\,\bigr|}{|\vec p\,|},\quad \vec p=\vec p_1+\vec p_2,
+           \qquad |t_1-t_2|<\SI{200}{ps} \]
+        {\color{muted}$\vec P_{1,2}$: points of closest approach; $\vec x_\mathrm{T}$: target. Random pairs in a \SI{1}{s} spill pass the time cut with probability $2\Delta t/T_\mathrm{spill}=4\times10^{-10}$.}
+      \end{mathbox}
     \end{column}
     \begin{column}{0.43\textwidth}
       \includegraphics[width=\textwidth]{sel.pdf}
@@ -295,10 +304,11 @@
         \bottomrule
       \end{tabular}\\[1mm]
       {\btf Left, top to bottom: low, mid, high (TRY6 field map, $y=0$).}\\[2mm]
-      \centering\includegraphics[height=0.42\textheight]{bethe.jpg}
+      \includegraphics[width=0.56\linewidth]{p_pt.jpg}\hfill\includegraphics[width=0.40\linewidth]{bethe.jpg}\\[0.5mm]
+      {\btf Muons at the target, $p$ vs $p_T$ per spill (Nov-4, \SI{4e13}{PoT}); mean energy loss vs $\beta\gamma$ (iron: Fe).}
     \end{column}
   \end{columns}
-  \slidenote{Right: mean energy loss (PDG).}
+  \slidenote{Mean energy loss: PDG.}
 \end{btframe}
 
 \begin{btframe}{4 · Step 1 · muon shield}{Tuned Return Yoke}
