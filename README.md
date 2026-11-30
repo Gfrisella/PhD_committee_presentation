@@ -54,3 +54,4 @@ On Overleaf set Menu → Compiler → LuaLaTeX.
 - 2026-11-30: \anim counts the frames on disk at compile time (Overleaf failed with a stale main.tex asking for anim/comb/f27).
 - 2026-11-30: Overleaf sync conflict: merged branch overleaf-2026-11-30-1004 keeping main (it only restored the old 12 fps frames, undid the R1 fix and deleted main.pdf). main.pdf untracked again: Overleaf builds it.
 - 2026-11-30: Overleaf still failed (No PDF). Repo made self-contained: animate.sty copied to the root (no TEXINPUTS needed), main_cernship.tex and template.tex removed (the old CERNship version asked for 12 fps frames up to f53). main.tex is the only document.
+- 2026-11-30: a second Overleaf merge (overleaf-2026-11-30-1015, 11:16) put back the old 12 fps main.tex with a mix of old and new frames (kl: 33 files, 66 asked). Restored the working tree of 414702d on top (new commit, no history rewrite).
