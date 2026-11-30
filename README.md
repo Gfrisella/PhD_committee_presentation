@@ -3,9 +3,9 @@
 Beamer deck in the **bt layout** (`beamerthemebt.sty` from the veto/combinatorial deck: Source Sans Pro, LuaLaTeX, `btframe`, blue UZH/SHiP footer, faded-chapter outline) with animations played by `\animategraphics`. Built from the interactive HTML deck in `../PhD_Committee_Presentation/`, which stays the live demo.
 
 ## Build
-    TEXINPUTS=theme//: latexmk main.tex        # LuaLaTeX via latexmkrc → main.pdf (about 60 MB, 37 pages)
+    TEXINPUTS=theme//: latexmk main.tex        # LuaLaTeX via latexmkrc → main.pdf (about 15 MB, 37 pages)
 
-`main.pdf` is not tracked: GitHub/Overleaf limit files to 50 MB. On Overleaf set Menu → Compiler → LuaLaTeX.
+On Overleaf set Menu → Compiler → LuaLaTeX.
 
 - **Viewers:** the animations play in Adobe Acrobat/Reader, Okular and PDF-XChange (autoplay, loop).
   - Other viewers (macOS Preview, browsers) show the poster, which is the last frame of each animation.
@@ -20,7 +20,7 @@ Beamer deck in the **bt layout** (`beamerthemebt.sty` from the veto/combinatoria
 | `beamerthemebt.sty`, `latexmkrc`, `fonts/`, `figs/logo_*.png` | bt layout, copied from bt_beamer | copied |
 | `main_cernship.tex` | first version in the old CERNship theme (`theme/`), kept for reference | by hand |
 | `theme/` | `beamerthemeCERNship.sty`, `plotstyle.py`, logos, `animate.sty` | copied from the skill / CVMFS |
-| `anim/<name>/f<i>.jpg` | animation frames, 1200×460, 12 fps | `scripts/export_frames.py` |
+| `anim/<name>/f<i>.jpg` | animation frames, rendered 1200×460, saved 900×345 JPEG q72, 6 fps | `scripts/export_frames.py` |
 | `anim/ga/f<i>.png` | toy genetic algorithm, one frame per generation | `scripts/export_widgets.py` |
 | `widgets/*.pdf` | CERN complex, signal diagrams, DOCA/IP, TRY cross-sections, loss curve, forced interactions, V0 disc, tag window | `scripts/export_widgets.py` (Chromium → SVG → Inkscape) |
 | `plots/*.pdf` | bar charts (TRY 2026 rates, μ/ν inelastic, MS7 V0, combinatorial cut flow and pair types, veto designs) | `scripts/make_plots.py` |
@@ -50,3 +50,5 @@ Beamer deck in the **bt layout** (`beamerthemebt.sty` from the veto/combinatoria
 - 2026-11-30: GA toy fixed: it stayed in the local minimum (initial population in a corner, shrinking mutation 0.12·0.85^g). Now mutation 0.30·0.9^g plus 4 random newcomers per generation, 20 generations. Toy check: 33/40 seeds reach the global minimum, median generation 8; the exported run ends on it.
 - 2026-11-30: switched to the bt layout (user: use the bt_beamer layout, saved as default in memory and in the skill `cern-ship-slides/theme_bt`). Non-citation grey notes moved into the bullets, as the user prefers.
 - 2026-11-30: main.pdf removed from git (57.6 MB > 50 MB limit of the GitHub/Overleaf sync); build it locally or on Overleaf.
+- 2026-11-30: lighter deck: frames re-exported at 6 fps, 900 px, JPEG q72 (anim 64 → 16 MB, main.pdf 60 → 15 MB); main.pdf tracked again.
+- 2026-11-30: fix: R1 signal lost 2.25 % was the 'without V0 rule' column; with the V0 rule (as the 60 ± 20 background) it is 3.86 % (veto deck 04_background_tagging.tex). Also in the HTML deck (and single-μ tagging 54 / 7 %).

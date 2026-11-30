@@ -6,11 +6,13 @@ PhD_Committee_Presentation/ship_explorer.html (light colours, as in the white HT
 runs one animation with a fixed time step in headless Chromium and stores every frame
 as JPEG in anim/<name>/f<i>.jpg. Usage: python3 export_frames.py [name ...]  (default: all)
 """
-import base64, json, os, re, subprocess, sys
+import base64, io, json, os, re, subprocess, sys
+from PIL import Image
 
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(os.path.dirname(B), 'PhD_Committee_Presentation')
-W, H, FPS = 1200, 460, 12
+W, H, FPS = 1200, 460, 6   # render size and frame rate
+OUT_W, QUALITY = 900, 72   # saved frames: downscaled JPEG (keeps the PDF light)
 
 # name: (view z0,z1,xh, seconds, javascript that starts the animation)
 ANIMS = {
@@ -68,7 +70,7 @@ for(let i=0;i<%N%;i++){
   ctx.fillStyle='#fafbfc';ctx.fillRect(0,0,W,H);drawStatic();
   const sc=SC[curKey];scT+=dt;while(scI<sc.length&&sc[scI][0]<=scT){const fn=sc[scI][1];if(fn)fn();scI++}
   drawTracks(dt,true);drawFx(dt,true);
-  out.push(cv.toDataURL('image/jpeg',0.88));
+  out.push(cv.toDataURL('image/png'));
 }
 document.getElementById('out').textContent=JSON.stringify(out);
 """.replace('%START%', start).replace('%VIEW%', view).replace('%FPS%', str(FPS)).replace('%N%', str(n))
@@ -92,7 +94,9 @@ def run(name):
     d = os.path.join(B, 'anim', name); os.makedirs(d, exist_ok=True)
     for old in os.listdir(d): os.remove(os.path.join(d, old))
     for i, u in enumerate(frames):
-        open(os.path.join(d, f'f{i}.jpg'), 'wb').write(base64.b64decode(u.split(',', 1)[1]))
+        im = Image.open(io.BytesIO(base64.b64decode(u.split(',', 1)[1]))).convert('RGB')
+        im = im.resize((OUT_W, round(OUT_W * H / W)), Image.LANCZOS)
+        im.save(os.path.join(d, f'f{i}.jpg'), quality=QUALITY, optimize=True, progressive=True)
     print(name, len(frames), 'frames', sum(os.path.getsize(os.path.join(d, x)) for x in os.listdir(d)) // 1024, 'KB')
 
 
