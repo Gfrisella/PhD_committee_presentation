@@ -75,3 +75,4 @@ On Overleaf set Menu → Compiler → LuaLaTeX.
 - 2026-11-30: bar labels with more than 3 digits written as a×10^n (make_plots.sci); combinatorial tick ×4×10⁻¹⁰.
 - 2026-11-30: Cuda GPU-speed slide: timing table rebuilt in LaTeX with ×10ⁿ (4.27×10⁶ s, 1.13×10⁴ s, 88.3 s), plot cropped from paper Fig. 8 (figs/cuda_fig8_plot.png). Other tables already use siunitx \num (×10ⁿ).
 - 2026-11-30: cover title → "SHiP: a zero-background experiment".
+- 2026-11-30: cover authors: + S. R. Qasim (UZH), L. F. Cattelan (UZH), M. Ferro-Luzzi (CERN), N. Serra (UZH).
