@@ -73,3 +73,4 @@ On Overleaf set Menu → Compiler → LuaLaTeX.
 - New figs: framework_speed, tag_track/v0_sketch, confusion_Z1p, ga_scheme, sketch_design.tex, ms7_edges, edge_cut_results.
 - 2026-11-30: optimisation loop + loss/GA moved before "Requirements for a buildable shield" (method before the result).
 - 2026-11-30: bar labels with more than 3 digits written as a×10^n (make_plots.sci); combinatorial tick ×4×10⁻¹⁰.
+- 2026-11-30: Cuda GPU-speed slide: timing table rebuilt in LaTeX with ×10ⁿ (4.27×10⁶ s, 1.13×10⁴ s, 88.3 s), plot cropped from paper Fig. 8 (figs/cuda_fig8_plot.png). Other tables already use siunitx \num (×10ⁿ).

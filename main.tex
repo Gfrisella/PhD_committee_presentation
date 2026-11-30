@@ -383,10 +383,22 @@
     \end{column}
     \begin{column}{0.48\textwidth}
       \headline{$5\times10^{8}$}{muons}{in about \SI{90}{s} on one GPU}
-      \includegraphics[width=\textwidth]{cuda_fig8_timing.png}\\[1mm]
+      \begin{minipage}[c]{0.52\textwidth}\includegraphics[width=\textwidth]{cuda_fig8_plot.png}\end{minipage}\hfill
+      \begin{minipage}[c]{0.46\textwidth}\bts\centering
+        \begin{tabular}{@{}lr@{}}
+          \toprule
+          $5\times10^{8}\,\mu$ & time \\
+          \midrule
+          Geant4, 1 core$^*$ & \SI{4.27e6}{s} \\
+          Geant4, 1024 cores & \SI{1.13e4}{s} \\
+          \textbf{Cuda, 1 GPU} & \textbf{\SI{88.3}{s}} \\
+          \bottomrule
+        \end{tabular}\\[0.5mm]
+        {\color{muted}$^*$ extrapolated from a linear fit}
+      \end{minipage}\\[1mm]
       \btf
       \begin{itemize}\setlength{\itemsep}{2pt}
-        \item \SI{88}{s} vs \SI{11279}{s} for Geant4 on 1024 cores and $\sim\!4\times10^{6}$\,s on one core
+        \item Left plot: time vs number of muons through \SI{10}{m} of iron
         \item Left: 30 muons of \SI{80}{GeV} with mean energy loss (top) and with sampled steps (bottom, Gaussian scattering and straggling as an illustration).
       \end{itemize}
     \end{column}
