@@ -107,7 +107,7 @@ axs[0].bar(D, [60, 4.3, 3.9], yerr=[20, 1.4, 1.3], color=[C3, C3, C1], capsize=4
 for i, v in enumerate([60, 4.3, 3.9]): axs[0].text(i, v * 1.6, f'{v:g}', ha='center', fontsize=12)
 axs[0].set_ylabel('background events / 15 y'); axs[0].set_title('Background left after full selection (preliminary)'); axs[0].grid(alpha=0.3, axis='y')
 axs[1].bar(D, [30, 100, 71], color=[C3, C3, C1])
-for i, (v, s) in enumerate(zip([30, 100, 71], [3.86, 6.13, 3.04])): axs[1].text(i, v + 3, f'{v} %\nsignal lost {s} %', ha='center', fontsize=11)
+for i, (v, s) in enumerate(zip([30, 100, 71], [2.25, 6.13, 3.04])): axs[1].text(i, v + 3, f'{v} %\nsignal lost {s} %', ha='center', fontsize=11)
 axs[1].set_ylim(0, 130); axs[1].set_ylabel('cost [% of budget]'); axs[1].set_title('Cost and signal loss'); axs[1].grid(alpha=0.3, axis='y')
 fig.tight_layout(); save(fig, os.path.join(OUT, 'veto_designs.png'))
 print('plots in', OUT, sorted(os.listdir(OUT)))
