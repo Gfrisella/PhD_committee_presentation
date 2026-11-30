@@ -19,7 +19,7 @@ On Overleaf set Menu → Compiler → LuaLaTeX.
 | `main.tex` | the deck, bt layout (6 chapters, 37 pages) | by hand |
 | `beamerthemebt.sty`, `latexmkrc`, `fonts/`, `figs/logo_*.png` | bt layout, copied from bt_beamer | copied |
 | `theme/` | `beamerthemeCERNship.sty`, `plotstyle.py`, logos, `animate.sty` | copied from the skill / CVMFS |
-| `anim/<name>/f<i>.jpg` | animation frames, rendered 1200×460, saved 900×345 JPEG q72, 6 fps | `scripts/export_frames.py` |
+| `anim/<name>/f<i>.png` | animation frames, rendered 2400×920 (2× device pixels), saved 1600×613 palette PNG (96 colours), 6 fps | `scripts/export_frames.py` |
 | `anim/ga/f<i>.png` | toy genetic algorithm, one frame per generation | `scripts/export_widgets.py` |
 | `widgets/*.pdf` | CERN complex, signal diagrams, DOCA/IP, TRY cross-sections, loss curve, forced interactions, V0 disc, tag window | `scripts/export_widgets.py` (Chromium → SVG → Inkscape) |
 | `plots/*.pdf` | bar charts (TRY 2026 rates, μ/ν inelastic, MS7 V0, combinatorial cut flow and pair types, veto designs) | `scripts/make_plots.py` |
@@ -55,3 +55,4 @@ On Overleaf set Menu → Compiler → LuaLaTeX.
 - 2026-11-30: Overleaf sync conflict: merged branch overleaf-2026-11-30-1004 keeping main (it only restored the old 12 fps frames, undid the R1 fix and deleted main.pdf). main.pdf untracked again: Overleaf builds it.
 - 2026-11-30: Overleaf still failed (No PDF). Repo made self-contained: animate.sty copied to the root (no TEXINPUTS needed), main_cernship.tex and template.tex removed (the old CERNship version asked for 12 fps frames up to f53). main.tex is the only document.
 - 2026-11-30: a second Overleaf merge (overleaf-2026-11-30-1015, 11:16) put back the old 12 fps main.tex with a mix of old and new frames (kl: 33 files, 66 asked). Restored the working tree of 414702d on top (new commit, no history rewrite).
+- 2026-11-30: frames too blurry at 900 px JPEG: now rendered at 2× and saved as 1600 px palette PNG (anim 20 MB, PDF 19 MB). Slide 7: production table (μ and ν per spill by type, from the veto deck input slide). Slide 9: table of the main signal channels (veto deck signal slide). Background grids: label above each animation.

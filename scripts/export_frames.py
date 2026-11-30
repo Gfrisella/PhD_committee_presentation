@@ -12,7 +12,8 @@ from PIL import Image
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(os.path.dirname(B), 'PhD_Committee_Presentation')
 W, H, FPS = 1200, 460, 6   # render size and frame rate
-OUT_W, QUALITY = 900, 72   # saved frames: downscaled JPEG (keeps the PDF light)
+OUT_W, COLORS = 1600, 96   # saved frames: 1600 px palette PNG (sharp lines, light files)
+SCALE = 2                  # render at 2x device pixels, then downscale
 
 # name: (view z0,z1,xh, seconds, javascript that starts the animation)
 ANIMS = {
@@ -85,7 +86,7 @@ def run(name):
     f = os.path.join(tmp, f'exp_{name}.html')
     open(f, 'w').write(page(name))
     r = subprocess.run(['chromium', '--headless=new', '--no-sandbox', '--disable-gpu', f'--user-data-dir={tmp}/prof_exp',
-                        '--window-size=1300,600', '--virtual-time-budget=60000', '--dump-dom', 'file://' + f],
+                        '--window-size=1300,600', f'--force-device-scale-factor={SCALE}', '--virtual-time-budget=60000', '--dump-dom', 'file://' + f],
                        capture_output=True, text=True, timeout=600)
     m = re.search(r'<pre id="out">(.*?)</pre>', r.stdout, re.S)
     if not m or not m.group(1).strip():
@@ -96,7 +97,8 @@ def run(name):
     for i, u in enumerate(frames):
         im = Image.open(io.BytesIO(base64.b64decode(u.split(',', 1)[1]))).convert('RGB')
         im = im.resize((OUT_W, round(OUT_W * H / W)), Image.LANCZOS)
-        im.save(os.path.join(d, f'f{i}.jpg'), quality=QUALITY, optimize=True, progressive=True)
+        im = im.quantize(colors=COLORS, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+        im.save(os.path.join(d, f'f{i}.png'), optimize=True)
     print(name, len(frames), 'frames', sum(os.path.getsize(os.path.join(d, x)) for x in os.listdir(d)) // 1024, 'KB')
 
 
