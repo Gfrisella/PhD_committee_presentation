@@ -180,7 +180,7 @@
 
 \begin{btframe}{2 · An event in SHiP}{Protons on target}
   \centering
-  \anim{protons}{17}{0.80\textwidth}\\[1mm]
+  \anim{production}{29}{0.80\textwidth}\\[1mm]
   \begin{columns}[T]
     \begin{column}{0.50\textwidth}
       \bts
@@ -330,6 +330,46 @@
   \end{tabular}
   
   \vspace{3pt}{\btf\begin{itemize}\item Same core and current; wider legs give a lower, uniform return field (weaker kick back) and more iron to absorb mid-momentum muons.\end{itemize}}
+\end{btframe}
+
+\begin{btframe}{4 · Step 1 · muon shield}{Tuned Return Yoke: diluted legs and layered legs}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.62cm,y=0.36cm]
+        \foreach \i in {0,1} {\fill[orange!25] (2.4*\i,0) rectangle (2.4*\i+1.0,4); \fill[grey!15] (2.4*\i+1.0,0) rectangle (2.4*\i+2.4,4);}
+        \draw[grey] (0,0) rectangle (4.8,4);
+        \node[font=\fontsize{5pt}{6pt}\selectfont] at (0.5,4.45) {$w$}; \node[font=\fontsize{5pt}{6pt}\selectfont] at (1.7,4.45) {$v$};
+        \node[font=\fontsize{5pt}{6pt}\selectfont,text=orange] at (0.5,-0.45) {$B$}; \node[font=\fontsize{5pt}{6pt}\selectfont,text=muted] at (1.7,-0.45) {$B=0$};
+        \draw[thick,dashed,cern] plot[domain=0:4.8,samples=60] (\x,{0.3+0.1146*\x*\x});
+        \draw[very thick,red] plot[domain=0:1,samples=30] (\x,{0.3+0.2750*\x*\x});
+        \draw[very thick,red] (1,0.575) -- (2.4,1.345);
+        \draw[very thick,red] plot[domain=2.4:3.4,samples=30] (\x,{1.345+0.55*(\x-2.4)+0.275*(\x-2.4)^2});
+        \draw[very thick,red] (3.4,2.17) -- (4.8,3.71);
+        \node[font=\fontsize{5pt}{6pt}\selectfont,text=red,anchor=west] at (4.9,3.71) {$X_+$ layered};
+        \node[font=\fontsize{5pt}{6pt}\selectfont,text=cern,anchor=west] at (4.9,2.94) {$X_\infty$ diluted ($fB$)};
+        \draw[->] (-0.2,-0.9) -- (5.2,-0.9) node[right,font=\fontsize{5pt}{6pt}\selectfont] {$z$};
+      \end{tikzpicture}\\[1mm]
+      \raggedright
+      \begin{mathbox}[cern]{5.6pt}
+        \[ f=\frac{B_\mathrm{legs}}{B_\mathrm{core}}=\frac{\overline{\Delta X}_\mathrm{core}}{\overline{\Delta X}_\mathrm{legs}}=\frac{w}{v+w},
+           \qquad X_\infty=\frac{fL^2}{2\rho}+L\theta_0,\quad \rho=\frac{p}{qB} \]
+        \[ X_\pm-X_\infty=\pm\frac{v}{2}\,\theta_\mathrm{full},\qquad \theta_\mathrm{full}=\frac{fL}{\rho} \]
+        \[ \frac{X_\pm-X_\infty}{X_\mathrm{rms}}\approx\pm19.1\,(\mathrm{T\,m})^{-1}\,\frac{v\,f\,B}{\sqrt{L/X_0}} \]
+        {\color{muted}a symmetric sequence (magnetic slab first and last) gives $X=X_\infty$ exactly; the ratio to the multiple-scattering spread does not depend on $p$}
+      \end{mathbox}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering\includegraphics[height=0.50\textheight]{dilution_x_vs_pz.png}\\[1mm]\raggedright
+      \btf
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item $\mu^-$ 50\,cm after a 1.9\,T magnet: the undiluted yoke bends it back (grey); diluted and layered yokes agree from $N\approx5$ slabs
+        \item \SI{10}{GeV} $\mu$ in MS7: \SI{5}{cm} passive slabs shift it by \SI{3}{mm}, scattering spreads it by \SI{57}{mm}
+        \item full shield, passive layers \SIrange{6}{20}{cm}: \SIrange{27.9}{29.2}{kHz} vs \SI{28.0 \pm 0.6}{kHz} uniformly diluted
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \slidenote{Robustness note (Robustness\_Studies\_Muon\_Shield\_TRY), Sec.~Segmentation; plot: dilution demonstrator, Study\_on\_Magnets/Demonstrator\_dilution.}
 \end{btframe}
 
 \begin{btframe}{4 · Step 1 · muon shield}{Requirements for a buildable shield}

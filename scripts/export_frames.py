@@ -18,6 +18,7 @@ SCALE = 2                  # render at 2x device pixels, then downscale
 # name: (view z0,z1,xh, seconds, javascript that starts the animation)
 ANIMS = {
     'protons':  ('-12,108,8.5', 3.0, "protons(0)"),
+    'production': ('-12,108,8.5', 5.0, "protons(0);fan(0.35);for(let i=0;i<10;i++)neutrino(0.3+0.04*i)"),
     'sweep':    ('-12,108,8.5', 4.5, "fan(0)"),
     'low':      ('-2,100,6.5', 3.6, "classFire([10,18,26,34,40])"),
     'mid':      ('-2,100,6.5', 3.6, "classFire([50,80,110,140,180])"),
