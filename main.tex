@@ -15,7 +15,7 @@
 % \anim{name}{last frame}{width}: frames from scripts/export_frames.py, 6 frames/s, poster = last frame
 % the number of frames is counted on disk at compile time (the 2nd argument is kept only for readability)
 \newcount\btframes
-\newcommand{\btcountframes}[1]{\IfFileExists{anim/#1/f\the\btframes.png}{\global\advance\btframes by 1 \btcountframes{#1}}{}}
+\newcommand{\btcountframes}[1]{\IfFileExists{anim/#1/f\the\btframes.jpg}{\global\advance\btframes by 1 \btcountframes{#1}}{}}
 \newcommand{\anim}[3]{\global\btframes=0 \btcountframes{#1}\edef\btlast{\the\numexpr\btframes-1\relax}%
   \animategraphics[autoplay,loop,poster=last,width=#3]{6}{anim/#1/f}{0}{\btlast}}
 % outline: chapter k bright, the others faded (k = 0: all bright)
@@ -89,31 +89,14 @@
 % ============================================================
 \begin{btframe}{2 · An event in SHiP}{Protons on target}
   \centering
-  \anim{protons}{17}{0.80\textwidth}\\[1mm]
-  \begin{columns}[T]
-    \begin{column}{0.50\textwidth}
-      \bts
-      \begin{tabular}{@{}lrl@{}}
-        \toprule
-        per spill (\SI{4e13}{PoT}) & total & by type \\
-        \midrule
-        muons & \num{4.7e10} & $\mu^+$ \num{2.5e10}, $\mu^-$ \num{2.2e10} \\
-        neutrinos & \num{4.2e11} & $\nu_\mu$ \num{2.2e11}, $\bar\nu_\mu$ \num{1.6e11} \\
-         & & $\nu_e+\bar\nu_e$ \num{4.3e10}, $\nu_\tau+\bar\nu_\tau$ \num{3e9} \\
-        \midrule
-        spills in 15 years & \num{1.5e7} & \num{6e20} PoT \\
-        \bottomrule
-      \end{tabular}
-    \end{column}
-    \begin{column}{0.46\textwidth}
-      \btb
-      \begin{itemize}\setlength{\itemsep}{2pt}
-        \item D and B mesons in the shower: the source of HNLs
-        \item $\pi$, $K$ and charm decays: the $\mu$ and $\nu$ flux
-        \item the hadron stopper absorbs the hadrons and starts bending the muons
+  \anim{protons}{17}{0.88\textwidth}
+  \btb
+  \begin{itemize}\setlength{\itemsep}{2pt}
+    \item each proton showers in the Mo/W target: D and B mesons are the source of HNLs
+    \item $\pi$ and $K$ decays give \num{4.7e10} muons and \num{4.2e11} neutrinos per spill
+    \item Top view ($x$--$z$, transverse scale stretched). The hadron stopper absorbs the hadrons and starts bending the muons.
       \end{itemize}
-    \end{column}
-  \end{columns}
+  
 \end{btframe}
 
 \begin{btframe}{2 · An event in SHiP}{Muons: stop them or sweep them}
@@ -143,18 +126,7 @@
     \end{column}
     \begin{column}{0.58\textwidth}
       \vspace{4mm}
-      \anim{signal}{38}{\textwidth}\par\vspace{2mm}
-      \bts
-      \begin{tabular}{@{}lll@{}}
-        \toprule
-        model & fully reconstructed & with a missing particle \\
-        \midrule
-        HNL $N$ & $N\to\pi^\pm\ell^\mp$ & $N\to\ell^+\ell^-\nu$ \\
-        dark photon $A'$ & $A'\to\mu^+\mu^-,\ e^+e^-$ & $A'\to\pi^+\pi^-\pi^0$ \\
-        scalar $S$ & $S\to\pi^+\pi^-,\ K^+K^-,\ \mu^+\mu^-$ & -- \\
-        ALP $a$ & $a\to\mu^+\mu^-$ & $a\to\pi^+\pi^-\pi^0,\ \eta\pi\pi$ \\
-        \bottomrule
-      \end{tabular}\\[1mm]
+      \anim{signal}{38}{\textwidth}
       \btf
       \begin{itemize}\setlength{\itemsep}{2pt}
         \item crosses the shield untouched, decays in the helium
@@ -168,9 +140,10 @@
 
 \begin{btframe}{2 · An event in SHiP}{Background: what looks like a decay in the helium}
   \centering
-\parbox[b]{0.49\textwidth}{\centering{\fontsize{5.6pt}{7pt}\selectfont\bfseries\color{cern}$\mu$ inelastic in the helium}\\[0.5mm]\anim{mu_he}{26}{\linewidth}}\hfill\parbox[b]{0.49\textwidth}{\centering{\fontsize{5.6pt}{7pt}\selectfont\bfseries\color{cern}$\nu$ inelastic in the helium}\\[0.5mm]\anim{nu_he}{29}{\linewidth}}\\[1.5mm]
-  \parbox[b]{0.49\textwidth}{\centering{\fontsize{5.6pt}{7pt}\selectfont\bfseries\color{cern}$K_L$ from MS7}\\[0.5mm]\anim{kl}{32}{\linewidth}}\hfill\parbox[b]{0.49\textwidth}{\centering{\fontsize{5.6pt}{7pt}\selectfont\bfseries\color{cern}combinatorial $\mu^+\mu^-$ (good pair, $\pm$200 ps)}\\[0.5mm]\anim{comb}{26}{\linewidth}}
-  \vspace{2pt}{\btf\begin{itemize}\item faint tracks fail the good-track definition; dashed line: the pair points back to the target\end{itemize}}
+  \anim{mu_he}{26}{0.49\textwidth}\hfill\anim{nu_he}{29}{0.49\textwidth}\\[1mm]
+  \anim{kl}{32}{0.49\textwidth}\hfill\anim{comb}{26}{0.49\textwidth}
+  
+  \vspace{3pt}{\btf\begin{itemize}\item Top: $\mu$ inelastic in the helium (parent seen by the UBT); $\nu$ inelastic (no parent). Bottom: $K_L$ from MS7 (V0 rule); combinatorial $\mu^+\mu^-$ good pair within $\pm\SI{200}{ps}$.\end{itemize}}
 \end{btframe}
 
 \begin{btframe}{2 · An event in SHiP}{Selection}
@@ -441,9 +414,10 @@
 
 \begin{btframe}{5 · Step 2 · tagging system}{Background from the cavern and from MS7}
   \centering
-\parbox[b]{0.49\textwidth}{\centering{\fontsize{5.6pt}{7pt}\selectfont\bfseries\color{cern}$\mu$ inelastic in the cavern rock}\\[0.5mm]\anim{mu_cav}{29}{\linewidth}}\hfill\parbox[b]{0.49\textwidth}{\centering{\fontsize{5.6pt}{7pt}\selectfont\bfseries\color{cern}$\mu$ rescattered into the spectrometer}\\[0.5mm]\anim{bounce}{29}{\linewidth}}\\[1.5mm]
-  \parbox[b]{0.49\textwidth}{\centering{\fontsize{5.6pt}{7pt}\selectfont\bfseries\color{cern}MS7 hadron $\times$ target $\mu$}\\[0.5mm]\anim{dismu}{29}{\linewidth}}\hfill\parbox[b]{0.49\textwidth}{\centering{\fontsize{5.6pt}{7pt}\selectfont\bfseries\color{cern}rock $\pi^+$ $\times$ target $\mu^-$}\\[0.5mm]\anim{cavmu}{32}{\linewidth}}
-  \vspace{2pt}{\btf\begin{itemize}\item the combinatorial pairs are drawn as good pairs: opposite charge, DOCA $<\SI{1}{cm}$, vertex in the vessel, pointing to the target\end{itemize}}
+  \anim{mu_cav}{29}{0.49\textwidth}\hfill\anim{bounce}{29}{0.49\textwidth}\\[1mm]
+  \anim{dismu}{29}{0.49\textwidth}\hfill\anim{cavmu}{32}{0.49\textwidth}
+  
+  \vspace{3pt}{\btf\begin{itemize}\item Top: $\mu$ inelastic in the cavern rock; muon rescattered into the spectrometer. Bottom: MS7 hadron $\times$ target $\mu$; rock $\pi^+$ $\times$ target $\mu^-$, both as good pairs pointing to the target.\end{itemize}}
 \end{btframe}
 
 \begin{btframe}{5 · Step 2 · tagging system}{Muon inelastic interactions}
