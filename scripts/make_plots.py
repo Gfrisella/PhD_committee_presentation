@@ -59,13 +59,13 @@ ax.set_ylabel('rate [kHz]'); ax.set_ylim(0, 15); ax.grid(alpha=0.3, axis='y'); a
 fig.tight_layout(); save(fig, os.path.join(OUT, 'try2026_rates.png'))
 
 # 2. muon and neutrino interactions per 15 years
-MU = [('helium', 1.3e6, 8830, 1267), ('vessel walls', 2.2e7, 1680, 110), ('air around vessel', 5.6e6, 223, -64), ('air upstream', 3.5e5, 12.5, 1.2), ('UBT planes', 3.1e6, 2030, 272)]
+MU = [('helium', 1.3e6, 8830, 1267), ('vessel walls', 2.2e7, 1680, 110), ('air around vessel', 5.6e6, 223, -64), ('air upstream', 3.5e5, 12.5, 1.2), ('UBT planes', 3.1e6, 2030, 272), ('MS7 iron (last 50 cm)', 1.4e13, 0, 1.49e4)]
 NU = [('helium', 2.9e4, 380, 3.1), ('vessel walls', 5.8e4, 9.9, 0.02), ('air around', 5.0e4, 0.6, -0.04), ('air upstream', 6518, 1.7, 0.04), ('UBT planes', 6.5e4, 183, 2.7), ('MS7 iron', 2.0e7, 820, 9.5)]
 for name, D, ttl in [('mu_inel', MU, 'μ inelastic'), ('nu_inel', NU, 'ν inelastic')]:
     fig, axs = plt.subplots(1, 2, figsize=(15, 5.5), sharey=True)
-    hbar(axs[0], [d[0] for d in D], [d[1] for d in D], col=C3, fmt=sci, lim=(1e3 if name == 'nu_inel' else 1e5, 2e8))
+    hbar(axs[0], [d[0] for d in D], [d[1] for d in D], col=C3, fmt=sci, lim=(1e3, 2e8) if name == 'nu_inel' else (1e5, 1e15))
     axs[0].set_title(f'{ttl}: interactions in 15 years'); axs[0].set_xlabel('interactions / 15 y')
-    hbar(axs[1], [d[0] for d in D], [d[3] for d in D], col=C1, fmt=sci, lim=(1e-2, 2e4))
+    hbar(axs[1], [d[0] for d in D], [d[3] for d in D], col=C1, fmt=sci, lim=(1e-2, 2e4) if name == 'nu_inel' else (1e-2, 3e5))
     axs[1].set_title(f'{ttl}: after pair cuts and IP < 10 cm, before tagging'); axs[1].set_xlabel('events / 15 y')
     fig.tight_layout(); save(fig, os.path.join(OUT, name + '.png'))
 

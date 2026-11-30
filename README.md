@@ -65,3 +65,9 @@ On Overleaf set Menu → Compiler → LuaLaTeX.
 - 2026-11-30: new slide 'Tuned Return Yoke: diluted legs and layered legs' (robustness note Segmentation: sketch, f, X_inf, X±−X_inf, ratio to MS; dilution demonstrator plot x vs p_z; layered-map rates). 'Protons on target' animation → 'production' (protons + 30–300 GeV muon fan + forward neutrinos).
 - 2026-11-30: selection slide: good-track sketch from the veto deck (bt_beamer figs/s12_sk1.pdf → figs/good_track_sketch.pdf) above the DOCA/IP sketch.
 - 2026-11-30: 'TRY 2026 magnet by magnet' merged into the requirements slide (animation, bottom left). Cuda Muons: new slides 'how it works' (TikZ offline/online diagram + CPU/GPU figure + paper Fig. 3) and 'histograms and validation' (paper Figs. 2, 7); speed slide gets Fig. 8 (timing). Paper figures cropped from arXiv:2512.10520.
+
+## 2026-11-30 — restructure after review (43 pages)
+- Step 1: Cuda GPU-speed slide moved before "Requirements"; Cuda histograms → Back-up; loss function + GA merged; "Robustness" replaced by "Edge effect in MS7" (robustness note: σ/θ ∝ 1/(B√L), 30 cm corner cut 31.7 → 27.6 kHz).
+- Step 2: selection reminder at the start; forced-interactions slide now has the framework-speed figure and numbers (3 220 spills, 2e7 MS7 interactions in 14 min, 72 s per design); MS7 row in mu_inel plot (1.4e13 interactions, 1.49e4 V0 decays left); K_L/V0 slide → Back-up; "Combinatorial pair types" removed; tagging slide rewritten (track and V0 sketches + windows); new GA-optimisation and Z1′ slides (veto deck).
+- Summary replaced by the veto-deck conclusion (4 boxes) + muon-shield box; Back-up section at the end (Cuda validation, MS7 K_L, R1/R2/Z1′ bars).
+- New figs: framework_speed, tag_track/v0_sketch, confusion_Z1p, ga_scheme, sketch_design.tex, ms7_edges, edge_cut_results.
