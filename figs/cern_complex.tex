@@ -1,0 +1,42 @@
+% CERN accelerator complex, schematic (not to scale): the path of the SHiP protons highlighted.
+% \input{figs/cern_complex} inside a tikzpicture-free context; colours from beamerthemebt.sty.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    lab/.style={font=\fontsize{5.2pt}{6.2pt}\selectfont,text=muted,align=center},
+    hl/.style={font=\fontsize{5.6pt}{6.8pt}\selectfont\bfseries,text=cern,align=center},
+    expt/.style={circle,fill=grey,inner sep=0pt,minimum size=1.6mm}]
+  % ---- LHC
+  \draw[grey,line width=1.1pt] (6.1,2.9) circle (2.0);
+  \node[lab,anchor=south west] at (7.25,4.6) {\textbf{LHC}\\27\,km, 6.8\,TeV};
+  \foreach \a/\n/\s in {200/ATLAS/right,150/ALICE/above left,30/CMS/right,270/LHCb/below}
+    {\node[expt] (e\n) at ($(6.1,2.9)+(\a:2.0)$) {}; \node[lab,\s=0.6mm] at (e\n) {\n};}
+  % ---- SPS
+  \draw[cern,line width=2.2pt] (2.2,1.9) circle (1.1);
+  \node[hl] at (2.2,1.9) {SPS\\[-0.5pt]{\fontsize{5pt}{6pt}\selectfont\mdseries 7\,km, 400\,GeV}};
+  % ---- injectors
+  \draw[cern!70,line width=1.2pt] (3.6,0.5) circle (0.28);
+  \node[lab,anchor=east] at (3.28,0.42) {PS, 26\,GeV};
+  \draw[cern!70,line width=1pt] (4.3,0.3) circle (0.13);
+  \node[lab,anchor=north] at (4.3,0.13) {Booster, 2\,GeV};
+  \draw[cern!70,line width=1pt] (5.05,0.02) -- (4.43,0.27);
+  \node[lab,anchor=west] at (5.08,0.0) {Linac4, 160\,MeV};
+  % PS -> SPS (TT10)
+  \draw[cern!70,line width=1pt] (3.35,0.62) .. controls (3.1,0.8) .. ($(2.2,1.9)+(-50:1.1)$);
+  % ---- SPS -> LHC (TI2, TI8), grey: not used by SHiP
+  \draw[grey,line width=0.8pt] ($(2.2,1.9)+(60:1.1)$) .. controls (3.2,3.85) .. (eALICE);
+  \draw[grey,line width=0.8pt] ($(2.2,1.9)+(-10:1.1)$) .. controls (4.4,1.5) and (5.4,1.05) .. (eLHCb);
+  \node[lab] at (3.05,3.55) {TI2}; \node[lab] at (4.75,1.55) {TI8};
+  % ---- SPS -> North Area (TT20), highlighted
+  \draw[cern,line width=1.6pt,dash pattern=on 3pt off 1.5pt,-{Stealth[length=4pt]}]
+     ($(2.2,1.9)+(135:1.1)$) .. controls (0.9,3.3) .. (0.75,4.15);
+  \node[hl,anchor=east] at (0.95,3.2) {TT20\\[-0.5pt]{\fontsize{5pt}{6pt}\selectfont\mdseries slow extraction}};
+  % ---- North Area and ECN3
+  \fill[tint] (-0.55,4.15) rectangle (2.35,5.55);
+  \draw[rule] (-0.55,4.15) rectangle (2.35,5.55);
+  \node[lab,anchor=north west] at (-0.5,5.52) {North Area (Prévessin)};
+  \fill[orange!18] (0.05,4.3) rectangle (2.2,5.05);
+  \draw[orange,line width=1.2pt] (0.05,4.3) rectangle (2.2,5.05);
+  \node[font=\fontsize{6.4pt}{7.6pt}\selectfont\bfseries,text=orange,align=center] at (1.125,4.68) {SHiP + BDF\\[-1pt]{\fontsize{5pt}{6pt}\selectfont\mdseries TCC8\,/\,ECN3}};
+  % ---- legend
+  \draw[cern,line width=1.6pt] (5.6,-0.55) -- (6.0,-0.55); \node[lab,anchor=west] at (6.05,-0.55) {path of the SHiP protons};
+  \node[lab,anchor=west] at (-0.55,-0.55) {schematic, not to scale};
+\end{tikzpicture}

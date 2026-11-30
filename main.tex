@@ -3,7 +3,7 @@
 \documentclass[aspectratio=169,10pt]{beamer}
 \usepackage{beamerthemebt}
 \usepackage{animate,booktabs,siunitx}
-\usetikzlibrary{positioning}
+\usetikzlibrary{positioning,calc}
 \graphicspath{{plots/}{figs/}{widgets/}}
 \renewcommand{\btshort}{PhD committee}
 \renewcommand{\btdate}{November 2026}
@@ -53,7 +53,7 @@
 \begin{btframe}{1 · Introduction}{SHiP at the CERN SPS}
   \begin{columns}[T]
     \begin{column}{0.56\textwidth}
-      \includegraphics[width=\textwidth]{cern.pdf}
+      \resizebox{\linewidth}{!}{\input{figs/cern_complex}}
     \end{column}
     \begin{column}{0.42\textwidth}
       \btb
@@ -61,7 +61,7 @@
         \item \SI{400}{GeV} protons from the SPS, slow extraction to the North Area (TT20)
         \item Beam Dump Facility in TCC8\,/\,ECN3
         \item \SI{4e13}{PoT} per spill, \num{4e19} per year, \num{6e20} in 15 years
-        \item Schematic, not to scale: Linac4 $\to$ PS Booster $\to$ PS $\to$ SPS $\to$ TT20 $\to$ ECN3.
+        \item chain: Linac4 $\to$ PS Booster $\to$ PS $\to$ SPS $\to$ TT20 $\to$ ECN3
       \end{itemize}
     \end{column}
   \end{columns}
