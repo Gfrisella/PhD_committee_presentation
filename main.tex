@@ -12,12 +12,8 @@
 \newcommand{\btf}{\fontsize{5.4pt}{7.2pt}\selectfont}   % bullets under a full-width figure
 \newcommand{\bts}{\fontsize{4.9pt}{6.4pt}\selectfont}   % tables
 \newcommand{\headline}[3]{{\fontsize{17pt}{19pt}\selectfont\color{cern}#1}\,{\fontsize{8pt}{9pt}\selectfont\color{cern}#2}\par\vspace{2pt}{\fontsize{5.2pt}{6.6pt}\selectfont\color{muted}#3\par}\vspace{4pt}}
-% \anim{name}{last frame}{width}: frames from scripts/export_frames.py, 6 frames/s, poster = last frame
-% the number of frames is counted on disk at compile time (the 2nd argument is kept only for readability)
-\newcount\btframes
-\newcommand{\btcountframes}[1]{\IfFileExists{anim/#1/f\the\btframes.png}{\global\advance\btframes by 1 \btcountframes{#1}}{}}
-\newcommand{\anim}[3]{\global\btframes=0 \btcountframes{#1}\edef\btlast{\the\numexpr\btframes-1\relax}%
-  \animategraphics[autoplay,loop,poster=last,width=#3]{6}{anim/#1/f}{0}{\btlast}}
+% \anim{name}{unused}{width}: anim/<name>.pdf = one page per frame (scripts/export_frames.py + scripts/pack_anims.py), 6 frames/s, poster = last frame
+\newcommand{\anim}[3]{\animategraphics[autoplay,loop,poster=last,width=#3]{6}{anim/#1}{}{}}
 % outline: chapter k bright, the others faded (k = 0: all bright)
 \newcommand{\outlineframe}[1]{\begin{btframe}{}{Outline}\begin{outlinelist}
  \outlineitem{1}{Introduction}{SHiP at CERN and the experiment}{\ifnum#1=0 1\else\ifnum#1=1 1\else 0.3\fi\fi}
@@ -353,7 +349,7 @@
 \begin{btframe}{4 · Step 1 · muon shield}{Genetic algorithm}
   \begin{columns}[T]
     \begin{column}{0.60\textwidth}
-      \animategraphics[autoplay,loop,poster=last,width=\textwidth]{2}{anim/ga/f}{0}{20}
+      \animategraphics[autoplay,loop,poster=last,width=\textwidth]{2}{anim/ga}{}{}
     \end{column}
     \begin{column}{0.38\textwidth}
       \btf
