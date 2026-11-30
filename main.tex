@@ -16,7 +16,7 @@
 \newcommand{\anim}[3]{\animategraphics[autoplay,loop,poster=last,width=#3]{6}{anim/#1}{}{}}
 % outline: chapter k bright, the others faded (k = 0: all bright)
 \newcommand{\outlineframe}[1]{\begin{btframe}{}{Outline}\begin{outlinelist}
- \outlineitem{1}{Introduction}{SHiP at CERN and the experiment}{\ifnum#1=0 1\else\ifnum#1=1 1\else 0.3\fi\fi}
+ \outlineitem{1}{Introduction}{SHiP at CERN, the experiment and its mission}{\ifnum#1=0 1\else\ifnum#1=1 1\else 0.3\fi\fi}
  \outlineitem{2}{An event in SHiP}{protons, muons, signal, background, selection}{\ifnum#1=0 1\else\ifnum#1=2 1\else 0.3\fi\fi}
  \outlineitem{3}{Strategy}{first the muon shield, then the tagging system}{\ifnum#1=0 1\else\ifnum#1=3 1\else 0.3\fi\fi}
  \outlineitem{4}{Step 1: muon shield}{momentum classes, Tuned Return Yoke, Cuda Muons, genetic algorithm, TRY 2026}{\ifnum#1=0 1\else\ifnum#1=4 1\else 0.3\fi\fi}
@@ -77,6 +77,70 @@
     \item About \SI{100}{m} from the target to the muon system.
       \end{itemize}
   \slidenote{Layout: SHiP Collaboration.}
+\end{btframe}
+
+\begin{btframe}{1 · Introduction}{The SHiP mission: search for the hidden sector}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \btf
+      \begin{tabular}{@{}llll@{}}
+        \toprule
+        portal & particle & coupling & main channel \\
+        \midrule
+        neutrino & heavy neutral lepton $N$ & mixing $U^2$ & $N\to\pi\ell,\ \ell\ell\nu$ \\
+        vector & dark photon $A'$ & kinetic mixing $\varepsilon^2$ & $A'\to\ell^+\ell^-,\ \pi\pi\pi$ \\
+        scalar & Higgs-like scalar $S$ & mixing $\theta^2$ & $S\to\pi\pi,\ KK,\ \mu\mu$ \\
+        pseudoscalar & axion-like particle $a$ & $g_a$, $1/f_a$ & $a\to\gamma\gamma,\ \mu\mu$ \\
+        \bottomrule
+      \end{tabular}\\[3mm]
+      \btb
+      \begin{itemize}\setlength{\itemsep}{3pt}
+        \item feebly interacting particles (FIPs) at the GeV scale, below the reach of the LHC: candidates for neutrino masses (seesaw), dark matter and the matter--antimatter asymmetry
+        \item made in the decays of D and B mesons and in the proton shower, they fly tens of metres and decay into visible particles in the helium
+      \end{itemize}
+      \par\vspace{3mm}
+      \centering
+      \begin{tikzpicture}[x=1cm,y=1cm,boxc/.style={draw=cern,fill=cern!8,text=cern,line width=0.8pt,rounded corners=2pt,minimum width=2.3cm,minimum height=1.15cm,align=center,font=\fontsize{6.4pt}{7.8pt}\selectfont\bfseries},boxo/.style={draw=orange,fill=orange!8,text=orange,line width=0.8pt,rounded corners=2pt,minimum width=2.3cm,minimum height=1.15cm,align=center,font=\fontsize{6.4pt}{7.8pt}\selectfont\bfseries},
+          pl/.style={font=\fontsize{5.2pt}{6.2pt}\selectfont,text=muted}]
+        \node[boxc] (sm) at (0,0) {Standard Model\\[-1pt]{\fontsize{5pt}{6pt}\selectfont\mdseries quarks, leptons, $\gamma$, $H$}};
+        \node[boxo] (hs) at (5.4,0) {hidden sector\\[-1pt]{\fontsize{5pt}{6pt}\selectfont\mdseries FIPs, dark matter}};
+        \foreach \y/\t in {0.42/neutrino: $N$, 0.14/vector: $A'$, -0.14/scalar: $S$, -0.42/pseudoscalar: $a$}
+          {\draw[grey,line width=0.7pt,{Stealth[length=3pt]}-{Stealth[length=3pt]}] (1.25,\y) -- (4.15,\y); \node[pl,fill=white,inner sep=0.6pt] at (2.7,\y) {\t};}
+        \node[pl] at (2.7,-0.78) {feeble couplings ($U^2$, $\varepsilon^2$, $\theta^2$, $g_a$): long lifetimes};
+      \end{tikzpicture}
+
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \btb
+      \begin{itemize}\setlength{\itemsep}{3pt}
+        \item \textbf{zero-background search}: a handful of signal events in 15 years, so $<0.1$ background events
+        \item \textbf{neutrino programme} (SND): $\nu_\tau$ and $\bar\nu_\tau$ cross sections, strange-quark content of the nucleon, neutrino-induced charm, light dark matter scattering
+        \item selected by CERN in 2024 as the first experiment at HI-ECN3; first beam on the BDF target in 2032, data taking from 2033
+        \item \num{4e19} PoT per year, \num{6e20} in 15 years
+        \item Technical Design Reports: muon shield mid 2027, decay detector end of 2027
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \slidenote{BDF/SHiP Annual Report 2026 (CERN-SPSC).}
+\end{btframe}
+
+\begin{btframe}{1 · Introduction}{What SHiP can see}
+  \begin{columns}[T]
+    \begin{column}{0.64\textwidth}
+      \includegraphics[width=\textwidth]{fip_sensitivity.png}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \btb
+      \begin{itemize}\setlength{\itemsep}{4pt}
+        \item blue: SHiP reach, $N_\mathrm{events}\ge2.3$
+        \item dashed: 1 year, decays into charged particles, fully reconstructed
+        \item solid: 15 years, $\ge2$ reconstructed particles
+        \item grey: already excluded
+        \item HNLs reach the seesaw band; dark photons down to $\varepsilon^2\sim10^{-16}$
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \slidenote{SHiP sensitivity: HNLs ($\nu_e$ mixing), Higgs-like scalars, dark photons, ALPs coupled to U(1)$_Y$. BDF/SHiP Annual Report 2026, Fig.~32.}
 \end{btframe}
 
 % ============================================================
@@ -274,14 +338,20 @@
         MTC field not matched & MS6 core $\approx\SI{1.2}{T}$ \\
         -- & inside the cavern, $\le\SI{29.9}{m}$ \\
         \bottomrule
-      \end{tabular}
+      \end{tabular}\\[2mm]
+      \btf
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item design review, Dec.~2025: hybrid (superconducting), minimal-iron and TRY variants, all well below \SI{100}{kHz} in the spectrometer
+        \item TRY chosen: continuous energy loss for all muons, a more compact shield, a yoke that can be reconfigured or instrumented (muon monitoring system)
+      \end{itemize}
     \end{column}
     \begin{column}{0.38\textwidth}
-      \includegraphics[width=\textwidth]{field_map.jpg}
+      \centering\includegraphics[height=0.70\textheight,width=\textwidth,keepaspectratio]{field_map.jpg}
     \end{column}
   \end{columns}
   
   \vspace{3pt}{\btf\begin{itemize}\item Right: TRY 2026 (TRY6) field map, $B_y$ on axis and in the $x$--$z$ and $y$--$z$ planes.\end{itemize}}
+  \slidenote{BDF/SHiP Annual Report 2026, Sec.~3.}
 \end{btframe}
 
 \begin{btframe}{4 · Step 1 · muon shield}{TRY 2026 magnet by magnet}
@@ -383,7 +453,9 @@
   \begin{itemize}
     \item the same muons re-simulated with 200 seeds: hits come from the MS7 corners and legs
     \item Blue frame: MS7 iron; red: core. Studied separately: MS7 corners removed, \SI{30}{cm} gaps, misalignment.
+    \item collaboration studies: a differentiable surrogate model gives the most critical shield parameters without extra simulation; fitted high-$p_T$ tails extrapolate the rate beyond the simulated statistics
       \end{itemize}
+  \slidenote{BDF/SHiP Annual Report 2026, Sec.~3.}
   
 \end{btframe}
 
@@ -410,11 +482,23 @@
         \bottomrule
       \end{tabular}\\[2mm]
       \btf
-      tagging input: \SI{6.34}{kHz} good $\mu$ tracks (Nov-4, \SI{4e13}{PoT})
+      tagging input: \SI{6.34}{kHz} good $\mu$ tracks (Nov-4, \SI{4e13}{PoT})\\[2mm]
+      \bts
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        $\mu$ at the first station & share & $p>\SI{1}{GeV}$ \\
+        \midrule
+        straight from the shield exit & \SI{66.1}{\%} & \SI{100}{\%} \\
+        scattered off the wall ($x\approx\SI{-4.6}{m}$) & \SI{25.8}{\%} & \SI{10}{\%} \\
+        scattered off the floor ($y\approx\SI{-3.4}{m}$) & \SI{7.7}{\%} & \SI{2.5}{\%} \\
+        \bottomrule
+      \end{tabular}\\[1mm]
+      \btf every combinatorial pair has a straight muon: a UBT the size of the MS7 exit tags it
     \end{column}
   \end{columns}
   
   \vspace{3pt}{\btf\begin{itemize}\item Left: muons at SST1 and their momentum (good tracks: 4 stations + TD). Table: shield note, FairShip full physics, \SI{5e13}{PoT}; the \SI{54}{MHz} of soft $e^\pm$ are not tracks.\end{itemize}}
+  \slidenote{Muon categories: BDF/SHiP Annual Report 2026, Table 8.}
 \end{btframe}
 
 \begin{btframe}{5 · Step 2 · tagging system}{Background simulation: forced interactions}
