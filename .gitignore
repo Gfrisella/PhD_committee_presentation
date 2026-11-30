@@ -11,3 +11,4 @@
 __pycache__/
 widgets/*.svg
 build.log
+main.pdf

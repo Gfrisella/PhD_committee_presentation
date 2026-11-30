@@ -53,3 +53,4 @@ On Overleaf set Menu → Compiler → LuaLaTeX.
 - 2026-11-30: lighter deck: frames re-exported at 6 fps, 900 px, JPEG q72 (anim 64 → 16 MB, main.pdf 60 → 15 MB); main.pdf tracked again.
 - 2026-11-30: fix: R1 signal lost 2.25 % was the 'without V0 rule' column; with the V0 rule (as the 60 ± 20 background) it is 3.86 % (veto deck 04_background_tagging.tex). Also in the HTML deck (and single-μ tagging 54 / 7 %).
 - 2026-11-30: \anim counts the frames on disk at compile time (Overleaf failed with a stale main.tex asking for anim/comb/f27).
+- 2026-11-30: Overleaf sync conflict: merged branch overleaf-2026-11-30-1004 keeping main (it only restored the old 12 fps frames, undid the R1 fix and deleted main.pdf). main.pdf untracked again: Overleaf builds it.
