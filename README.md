@@ -3,7 +3,7 @@
 Beamer deck in the **bt layout** (`beamerthemebt.sty` from the veto/combinatorial deck: Source Sans Pro, LuaLaTeX, `btframe`, blue UZH/SHiP footer, faded-chapter outline) with animations played by `\animategraphics`. Built from the interactive HTML deck in `../PhD_Committee_Presentation/`, which stays the live demo.
 
 ## Build
-    TEXINPUTS=theme//: latexmk main.tex        # LuaLaTeX via latexmkrc → main.pdf (about 15 MB, 37 pages)
+    latexmk main.tex        # LuaLaTeX via latexmkrc → main.pdf (about 15 MB, 37 pages)
 
 On Overleaf set Menu → Compiler → LuaLaTeX.
 
@@ -18,7 +18,6 @@ On Overleaf set Menu → Compiler → LuaLaTeX.
 |---|---|---|
 | `main.tex` | the deck, bt layout (6 chapters, 37 pages) | by hand |
 | `beamerthemebt.sty`, `latexmkrc`, `fonts/`, `figs/logo_*.png` | bt layout, copied from bt_beamer | copied |
-| `main_cernship.tex` | first version in the old CERNship theme (`theme/`), kept for reference | by hand |
 | `theme/` | `beamerthemeCERNship.sty`, `plotstyle.py`, logos, `animate.sty` | copied from the skill / CVMFS |
 | `anim/<name>/f<i>.jpg` | animation frames, rendered 1200×460, saved 900×345 JPEG q72, 6 fps | `scripts/export_frames.py` |
 | `anim/ga/f<i>.png` | toy genetic algorithm, one frame per generation | `scripts/export_widgets.py` |
@@ -54,3 +53,4 @@ On Overleaf set Menu → Compiler → LuaLaTeX.
 - 2026-11-30: fix: R1 signal lost 2.25 % was the 'without V0 rule' column; with the V0 rule (as the 60 ± 20 background) it is 3.86 % (veto deck 04_background_tagging.tex). Also in the HTML deck (and single-μ tagging 54 / 7 %).
 - 2026-11-30: \anim counts the frames on disk at compile time (Overleaf failed with a stale main.tex asking for anim/comb/f27).
 - 2026-11-30: Overleaf sync conflict: merged branch overleaf-2026-11-30-1004 keeping main (it only restored the old 12 fps frames, undid the R1 fix and deleted main.pdf). main.pdf untracked again: Overleaf builds it.
+- 2026-11-30: Overleaf still failed (No PDF). Repo made self-contained: animate.sty copied to the root (no TEXINPUTS needed), main_cernship.tex and template.tex removed (the old CERNship version asked for 12 fps frames up to f53). main.tex is the only document.
